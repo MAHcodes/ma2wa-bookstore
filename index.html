@@ -1,0 +1,1224 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Ma2wa</title>
+    <meta name="theme-color" content="#052091" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap"
+    />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="icon-192.png" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <style>
+      :root {
+        --bg: #f3f5fb;
+        --cd: #fff;
+        --tx: #0b1535;
+        --mu: #5b6586;
+        --bd: #e0e5f2;
+        --pri: #052091;
+        --acc: #fdd32f;
+        --in: #0a8f5a;
+        --out: #c8352b;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #070d2b;
+          --cd: #101a47;
+          --tx: #eef1fb;
+          --mu: #9aa6d1;
+          --bd: #223070;
+          --in: #3ddc97;
+          --out: #ff7b70;
+          color-scheme: dark;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #070d2b;
+        --cd: #101a47;
+        --tx: #eef1fb;
+        --mu: #9aa6d1;
+        --bd: #223070;
+        --in: #3ddc97;
+        --out: #ff7b70;
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+      body {
+        background: var(--bg);
+        color: var(--tx);
+        font:
+          15px/1.5 Cairo,
+          system-ui,
+          sans-serif;
+      }
+      #app {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        max-width: 640px;
+        margin: auto;
+      }
+      .lg {
+        width: 100%;
+        height: auto;
+        border-radius: 18px;
+      }
+      main {
+        flex: 1;
+        overflow: auto;
+        padding: 12px 12px 90px;
+      }
+      nav {
+        display: flex;
+        background: var(--cd);
+        border-top: 1px solid var(--bd);
+      }
+      nav button {
+        flex: 1;
+        border: 0;
+        background: none;
+        color: var(--mu);
+        padding: 8px 0 6px;
+        font: inherit;
+        font-size: 11px;
+        display: grid;
+        justify-items: center;
+        gap: 2px;
+      }
+      nav button.on {
+        color: var(--pri);
+        font-weight: 700;
+        box-shadow: inset 0 3px var(--acc);
+      }
+      @media (prefers-color-scheme: dark) {
+        nav button.on {
+          color: var(--acc);
+        }
+      }
+      svg.i {
+        width: 22px;
+        height: 22px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .cd {
+        background: var(--cd);
+        border: 1px solid var(--bd);
+        border-radius: 14px;
+        padding: 12px;
+        margin-bottom: 10px;
+      }
+      .hero {
+        background: var(--pri);
+        color: #fff;
+        border: 0;
+      }
+      .hero small {
+        color: #c9d2f5;
+      }
+      .hero .big {
+        font-size: 34px;
+        font-weight: 700;
+        line-height: 1.2;
+      }
+      .g {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      small,
+      .mu {
+        color: var(--mu);
+        font-size: 12px;
+      }
+      .n {
+        direction: ltr;
+        unicode-bidi: isolate;
+        display: inline-block;
+      }
+      .in {
+        color: var(--in);
+      }
+      .out {
+        color: var(--out);
+      }
+      h3 {
+        margin: 4px 0 8px;
+        font-size: 15px;
+      }
+      input,
+      select,
+      textarea,
+      button {
+        font: inherit;
+        color: inherit;
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        background: var(--bg);
+        border: 1px solid var(--bd);
+        border-radius: 10px;
+        padding: 9px 10px;
+        min-height: 42px;
+      }
+      select {
+        -webkit-appearance: none;
+        appearance: none;
+        padding-inline-end: 38px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23808aad' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 12px center;
+        background-size: 18px;
+      }
+      [dir="rtl"] select {
+        background-position: left 12px center;
+      }
+      label {
+        display: block;
+        font-size: 12px;
+        color: var(--mu);
+        margin: 8px 0 3px;
+      }
+      .bt {
+        border: 0;
+        border-radius: 10px;
+        padding: 10px 14px;
+        background: var(--pri);
+        color: #fff;
+        font-weight: 600;
+        min-height: 42px;
+      }
+      .bt.s {
+        background: var(--bg);
+        color: var(--tx);
+        border: 1px solid var(--bd);
+      }
+      .bt.d {
+        background: var(--out);
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .row > * {
+        flex: 1;
+      }
+      .row > .x {
+        flex: none;
+      }
+      .seg {
+        display: flex;
+        border: 1px solid var(--bd);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .seg button {
+        flex: 1;
+        border: 0;
+        background: var(--bg);
+        padding: 9px;
+        min-height: 42px;
+      }
+      .seg .on {
+        background: var(--pri);
+        color: #fff;
+        font-weight: 700;
+      }
+      .chips {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-top: 6px;
+      }
+      .chip {
+        border: 1px solid var(--bd);
+        background: var(--bg);
+        border-radius: 99px;
+        padding: 3px 11px;
+        font-size: 13px;
+      }
+      .chip.on {
+        background: var(--acc);
+        color: #0b1535;
+        border-color: var(--acc);
+      }
+      .it {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        padding: 10px 4px;
+        border-bottom: 1px solid var(--bd);
+        width: 100%;
+        background: none;
+        border-inline: 0;
+        border-top: 0;
+        text-align: start;
+      }
+      .it:last-child {
+        border-bottom: 0;
+      }
+      .it > div:first-child {
+        flex: 1;
+        min-width: 0;
+      }
+      .it b {
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .bd {
+        background: var(--acc);
+        color: #0b1535;
+        border-radius: 6px;
+        padding: 0 6px;
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .fab {
+        position: absolute;
+        inset-inline-end: 16px;
+        bottom: 78px;
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        border: 0;
+        background: var(--acc);
+        color: #0b1535;
+        box-shadow: 0 4px 14px #0005;
+        display: grid;
+        place-items: center;
+        padding: 0;
+      }
+      .fab .i {
+        width: 28px;
+        height: 28px;
+        stroke-width: 2.2;
+      }
+      .ov {
+        position: fixed;
+        inset: 0;
+        background: #0008;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        z-index: 5;
+      }
+      .sh {
+        background: var(--cd);
+        width: 100%;
+        max-width: 640px;
+        max-height: 92%;
+        overflow: auto;
+        border-radius: 20px 20px 0 0;
+        padding: 14px 14px calc(14px + env(safe-area-inset-bottom, 0px));
+      }
+      .bar {
+        height: 10px;
+        border-radius: 5px;
+        background: var(--pri);
+      }
+      .tr {
+        height: 10px;
+        border-radius: 5px;
+        background: var(--bg);
+      }
+      @media (prefers-color-scheme: dark) {
+        .bar {
+          background: var(--acc);
+        }
+      }
+      #tt {
+        position: fixed;
+        inset-inline: 16px;
+        bottom: 90px;
+        background: #0b1535;
+        color: #fff;
+        border-radius: 10px;
+        padding: 10px 14px;
+        z-index: 9;
+        text-align: center;
+      }
+      .em {
+        text-align: center;
+        color: var(--mu);
+        padding: 26px 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="ov"></div>
+    <script src="xlsx.full.min.js"></script>
+    <script>
+      const L = {
+        ar: {
+          app: "Ma2wa",
+          home: "الرئيسية",
+          in: "المقبوضات",
+          out: "المدفوعات",
+          cap: "رأس المال",
+          set: "الإعدادات",
+          net: "الصافي",
+          cash: "كاش",
+          whish: "Whish",
+          inc: "إجمالي المقبوضات",
+          exp: "إجمالي المدفوعات",
+          capT: "رأس المال",
+          rec: "مستحق لك",
+          pay: "مستحق عليك",
+          period: "الفترة",
+          all: "الكل",
+          monthly: "المقبوضات مقابل المدفوعات",
+          byType: "حسب النوع",
+          search: "بحث…",
+          sort: "ترتيب",
+          date: "التاريخ",
+          amount: "المبلغ",
+          type: "النوع",
+          filters: "تصفية",
+          method: "طريقة الدفع",
+          status: "الحالة",
+          paid: "واصل",
+          unpaid: "غير مسدد",
+          rem: "باقي",
+          note: "ملاحظات",
+          desc: "الشرح",
+          source: "المصدر",
+          asset: "أصل",
+          assets: "الأصول",
+          cp: "رأس مال",
+          full: "مدفوع بالكامل",
+          save: "حفظ",
+          del: "حذف",
+          sure: "اضغط مجدداً للتأكيد",
+          cancel: "إلغاء",
+          empty: "لا توجد بيانات بعد. اضغط + للإضافة.",
+          lang: "اللغة",
+          defM: "طريقة الدفع الافتراضية",
+          sug: "اقتراح الأنواع السابقة",
+          exp2: "تصدير",
+          imp: "استيراد (ods, xlsx, csv, json)",
+          clr: "حذف كل البيانات",
+          done: "تم",
+          imported: "تمت إضافة %a وتخطي %s مكرر",
+          bad: "تعذر قراءة الملف",
+          nosave: "تعذر الحفظ هنا: ",
+          total: "المجموع",
+          nm: "اسم الأصل",
+          latest: "الأحدث",
+          asc: "تصاعدي",
+          bad2: "أدخل مبلغاً صحيحاً",
+        },
+        en: {
+          app: "Ma2wa",
+          home: "Home",
+          in: "Income",
+          out: "Expenses",
+          cap: "Capital",
+          set: "Settings",
+          net: "Net balance",
+          cash: "Cash",
+          whish: "Whish",
+          inc: "Total income",
+          exp: "Total expenses",
+          capT: "Capital",
+          rec: "To receive",
+          pay: "To pay",
+          period: "Period",
+          all: "All time",
+          monthly: "Income vs expenses",
+          byType: "By type",
+          search: "Search…",
+          sort: "Sort",
+          date: "Date",
+          amount: "Amount",
+          type: "Type",
+          filters: "Filters",
+          method: "Payment method",
+          status: "Status",
+          paid: "Received",
+          unpaid: "Unpaid",
+          rem: "Remaining",
+          note: "Notes",
+          desc: "Description",
+          source: "Source",
+          asset: "Asset",
+          assets: "Assets",
+          cp: "Capital",
+          full: "Fully paid",
+          save: "Save",
+          del: "Delete",
+          sure: "Tap again to confirm",
+          cancel: "Cancel",
+          empty: "Nothing here yet. Tap + to add.",
+          lang: "Language",
+          defM: "Default payment method",
+          sug: "Suggest previous types",
+          exp2: "Export",
+          imp: "Import (ods, xlsx, csv, json)",
+          clr: "Delete all data",
+          done: "Done",
+          imported: "Added %a, skipped %s duplicates",
+          bad: "Could not read the file",
+          nosave: "Could not save here: ",
+          total: "Total",
+          nm: "Asset name",
+          latest: "Latest",
+          asc: "Ascending",
+          bad2: "Enter a valid amount",
+        },
+      };
+      const $ = (s) => document.querySelector(s),
+        esc = (s) =>
+          String(s ?? "").replace(
+            /[&<>"']/g,
+            (c) =>
+              ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;",
+              })[c],
+          );
+      const KEY = "ma2wa_v1";
+      let S;
+      try {
+        S = JSON.parse(localStorage.getItem(KEY));
+      } catch (e) {}
+      S = S || { s: { lang: "ar", method: "cash", suggest: true }, d: [] };
+      const persist = () => {
+        try {
+          localStorage.setItem(KEY, JSON.stringify(S));
+        } catch (e) {}
+      };
+      const t = (k) => L[S.s.lang][k] || k,
+        sum = (a, f) => a.reduce((s, x) => s + f(x), 0),
+        am = (x) => x.amount,
+        rm = (x) => x.amount - x.paid;
+      const fm = (n) =>
+        (n < 0 ? "-" : "") +
+        "$" +
+        Math.abs(Math.round(n * 100) / 100).toLocaleString("en-US", {
+          maximumFractionDigits: 2,
+        });
+      const nn = (n) => `<span class="n">${fm(n)}</span>`;
+      const today = () => {
+        const d = new Date();
+        return (
+          d.getFullYear() +
+          "-" +
+          String(d.getMonth() + 1).padStart(2, "0") +
+          "-" +
+          String(d.getDate()).padStart(2, "0")
+        );
+      };
+      const fd = (i) => {
+        const [y, m, d] = i.split("-");
+        return new Intl.DateTimeFormat(
+          S.s.lang == "ar" ? "ar-LB-u-nu-latn" : "en-GB",
+          { day: "2-digit", month: "2-digit", year: "numeric" },
+        ).format(new Date(+y, m - 1, +d));
+      };
+      const fx = (i) => {
+        const [y, m, d] = i.split("-");
+        return d + "/" + m + "/" + y;
+      };
+      const ic = (p) =>
+        `<svg class="i" viewBox="0 0 24 24"><path d="${p}"/></svg>`;
+      const IC = {
+        home: "M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
+        in: "M12 4v14m-6-6l6 6 6-6",
+        out: "M12 20V6m-6 6l6-6 6 6",
+        cap: "M3 7h18v13H3zM3 7l3-4h12l3 4M16 13h2",
+        set: "M4 6h10m4 0h2M4 12h2m4 0h10M4 18h12m4 0h0M14 4v4M6 10v4M16 16v4",
+        add: "M12 5v14M5 12h14",
+      };
+
+      let view = "home",
+        per = "all",
+        F = {
+          q: "",
+          type: "",
+          method: "",
+          status: "",
+          sort: "date",
+          dir: -1,
+          kind: "all",
+        },
+        bk = "out",
+        SH = null;
+      const kinds = () =>
+        view == "in"
+          ? ["in"]
+          : view == "out"
+            ? ["out"]
+            : F.kind == "all"
+              ? ["in", "out"]
+              : [F.kind];
+      const inP = (x) => per == "all" || x.date.startsWith(per);
+      function stats(P) {
+        const I = P.filter((x) => x.k == "in"),
+          O = P.filter((x) => x.k == "out"),
+          C = P.filter((x) => x.k == "cap");
+        const m = (q) =>
+          sum(
+            C.filter((x) => x.method == q),
+            am,
+          ) +
+          sum(
+            I.filter((x) => x.method == q),
+            am,
+          ) -
+          sum(
+            O.filter((x) => x.method == q),
+            am,
+          );
+        const cap = sum(C, am),
+          inc = sum(I, am),
+          exp = sum(O, am);
+        return {
+          cap,
+          inc,
+          exp,
+          net: cap + inc - exp,
+          cash: m("cash"),
+          whish: m("whish"),
+          rec: sum(I, rm),
+          pay: sum(O, rm),
+        };
+      }
+      const types = (k) => {
+        const c = {};
+        S.d
+          .filter((x) => x.k == k && x.type)
+          .forEach((x) => (c[x.type] = (c[x.type] || 0) + 1));
+        return Object.keys(c).sort((a, b) => c[b] - c[a]);
+      };
+      function listHtml(ks) {
+        let a = S.d.filter((x) => ks.includes(x.k) && inP(x));
+        const q = F.q.toLowerCase();
+        a = a.filter(
+          (x) =>
+            (!q ||
+              (x.type + " " + x.desc + " " + x.note)
+                .toLowerCase()
+                .includes(q)) &&
+            (!F.type || x.type == F.type) &&
+            (!F.method || x.method == F.method) &&
+            (!F.status || (F.status == "unpaid" ? rm(x) > 0 : rm(x) <= 0)),
+        );
+        a.sort((x, y) => {
+          const v =
+            F.sort == "amount"
+              ? x.amount - y.amount
+              : F.sort == "type"
+                ? x.type.localeCompare(y.type)
+                : x.date.localeCompare(y.date);
+          return v * F.dir || y.date.localeCompare(x.date);
+        });
+        if (!a.length) return `<div class="em">${t("empty")}</div>`;
+        return (
+          `<div class="cd" style="padding:4px 10px">` +
+          a
+            .map(
+              (x) =>
+                `<button class="it" data-a="edit" data-id="${x.id}"><div><b>${esc(x.desc || x.type || "—")}</b><small>${esc(x.type)} · ${fd(x.date)} · ${t(x.method)}${x.note ? " · " + esc(x.note) : ""}</small></div><div style="text-align:end"><b class="${x.k}">${x.k == "out" ? "-" : "+"}${nn(x.amount)}</b>${rm(x) > 0 ? `<span class="bd">${t("rem")} ${fm(rm(x))}</span>` : ""}</div></button>`,
+            )
+            .join("") +
+          `</div>`
+        );
+      }
+      function bars() {
+        const ms = [
+          ...new Set(
+            S.d
+              .filter((x) => x.k == "in" || x.k == "out")
+              .map((x) => x.date.slice(0, 7)),
+          ),
+        ]
+          .sort()
+          .slice(-6);
+        if (!ms.length) return "";
+        const v = ms.map((m) => [
+            sum(
+              S.d.filter((x) => x.k == "in" && x.date.startsWith(m)),
+              am,
+            ),
+            sum(
+              S.d.filter((x) => x.k == "out" && x.date.startsWith(m)),
+              am,
+            ),
+          ]),
+          mx = Math.max(1, ...v.flat()),
+          w = 300 / ms.length;
+        return (
+          `<svg viewBox="0 0 300 130" style="width:100%;direction:ltr">` +
+          ms
+            .map((m, i) => {
+              const x = i * w + w / 2,
+                h1 = (v[i][0] / mx) * 95,
+                h2 = (v[i][1] / mx) * 95;
+              return `<rect x="${x - 14}" y="${105 - h1}" width="12" height="${h1}" rx="2" fill="var(--in)"/><rect x="${x + 2}" y="${105 - h2}" width="12" height="${h2}" rx="2" fill="var(--out)"/><text x="${x}" y="122" font-size="10" text-anchor="middle" fill="var(--mu)">${m.slice(5)}/${m.slice(2, 4)}</text>`;
+            })
+            .join("") +
+          `</svg>`
+        );
+      }
+      function typeBars() {
+        const P = S.d.filter((x) => x.k == bk && inP(x)),
+          c = {};
+        P.forEach(
+          (x) => (c[x.type || "—"] = (c[x.type || "—"] || 0) + x.amount),
+        );
+        const ks = Object.keys(c)
+            .sort((a, b) => c[b] - c[a])
+            .slice(0, 6),
+          mx = Math.max(1, ...ks.map((k) => c[k]));
+        return (
+          ks
+            .map(
+              (k) =>
+                `<div style="margin:6px 0"><div class="row"><span>${esc(k)}</span><span style="text-align:end">${nn(c[k])}</span></div><div class="tr"><div class="bar" style="width:${(c[k] / mx) * 100}%"></div></div></div>`,
+            )
+            .join("") || `<div class="em">—</div>`
+        );
+      }
+      function bar(ks) {
+        const ty =
+          ks.length == 1
+            ? types(ks[0])
+            : [...new Set([...types("in"), ...types("out")])];
+        return `<div class="row" style="margin-bottom:8px"><input data-f="q" placeholder="${t("search")}" value="${esc(F.q)}"><select data-f="sort" class="x" style="width:auto"><option value="date" ${F.sort == "date" ? "selected" : ""}>${t("date")}</option><option value="amount" ${F.sort == "amount" ? "selected" : ""}>${t("amount")}</option><option value="type" ${F.sort == "type" ? "selected" : ""}>${t("type")}</option></select><button class="bt s x" data-a="dir">${F.dir < 0 ? "↓" : "↑"}</button></div>
+<details style="margin-bottom:8px"><summary class="mu">${t("filters")}</summary><div class="g"><div><label>${t("type")}</label><select data-f="type"><option value="">${t("all")}</option>${ty.map((x) => `<option ${F.type == x ? "selected" : ""}>${esc(x)}</option>`).join("")}</select></div><div><label>${t("method")}</label><select data-f="method"><option value="">${t("all")}</option><option value="cash" ${F.method == "cash" ? "selected" : ""}>${t("cash")}</option><option value="whish" ${F.method == "whish" ? "selected" : ""}>${t("whish")}</option></select></div><div><label>${t("status")}</label><select data-f="status"><option value="">${t("all")}</option><option value="unpaid" ${F.status == "unpaid" ? "selected" : ""}>${t("unpaid")}</option><option value="paid" ${F.status == "paid" ? "selected" : ""}>${t("paid")}</option></select></div></div></details>`;
+      }
+      const perSel = () => {
+        const ms = [...new Set(S.d.map((x) => x.date.slice(0, 7)))]
+          .sort()
+          .reverse();
+        return `<select data-f="per" aria-label="${t("period")}"><option value="all">${t("all")}</option>${ms.map((m) => `<option value="${m}" ${per == m ? "selected" : ""}>${m.slice(5)}/${m.slice(0, 4)}</option>`).join("")}</select>`;
+      };
+      function home() {
+        const s = stats(S.d.filter(inP));
+        return `<div class="row" style="margin-bottom:10px"><b class="x">${t("period")}</b>${perSel()}</div>
+<div class="cd hero"><small>${t("net")}</small><div class="big">${nn(s.net)}</div><div class="row" style="margin-top:6px"><small>${t("cash")}: ${nn(s.cash)}</small><small>${t("whish")}: ${nn(s.whish)}</small></div></div>
+<div class="g"><div class="cd"><small>${t("inc")}</small><div class="in"><b>${nn(s.inc)}</b></div></div><div class="cd"><small>${t("exp")}</small><div class="out"><b>${nn(s.exp)}</b></div></div><div class="cd"><small>${t("capT")}</small><div><b>${nn(s.cap)}</b></div></div><div class="cd"><small>${t("rec")} / ${t("pay")}</small><div><b class="in">${nn(s.rec)}</b> / <b class="out">${nn(s.pay)}</b></div></div></div>
+<div class="cd"><h3>${t("monthly")}</h3>${bars() || `<div class="em">—</div>`}</div>
+<div class="cd"><div class="row"><h3>${t("byType")}</h3><div class="seg x" style="width:60%"><button data-a="bk" data-k="out" class="${bk == "out" ? "on" : ""}">${t("out")}</button><button data-a="bk" data-k="in" class="${bk == "in" ? "on" : ""}">${t("in")}</button></div></div><div id="tb">${typeBars()}</div></div>
+<div class="seg" style="margin-bottom:8px">${["all", "in", "out"].map((k) => `<button data-a="kd" data-k="${k}" class="${F.kind == k ? "on" : ""}">${k == "all" ? t("all") : t(k)}</button>`).join("")}</div>${bar(kinds())}<div id="lst">${listHtml(kinds())}</div>`;
+      }
+      function lists() {
+        return `<div class="row" style="margin-bottom:10px"><b class="x">${t("period")}</b>${perSel()}</div>${bar(kinds())}<div id="lst">${listHtml(kinds())}</div>`;
+      }
+      function capv() {
+        const g = (k) =>
+          S.d
+            .filter((x) => x.k == k)
+            .sort((a, b) => b.date.localeCompare(a.date));
+        const sec = (k, l) =>
+          `<div class="cd"><div class="row"><h3>${l}</h3><h3 style="text-align:end">${nn(sum(g(k), am))}</h3></div>` +
+          (g(k)
+            .map(
+              (x) =>
+                `<button class="it" data-a="edit" data-id="${x.id}"><div><b>${esc(x.desc || "—")}</b><small>${fd(x.date)}${k == "cap" ? " · " + t(x.method) : ""}${x.note ? " · " + esc(x.note) : ""}</small></div><b>${nn(x.amount)}</b></button>`,
+            )
+            .join("") || `<div class="em">—</div>`) +
+          `</div>`;
+        return sec("cap", t("capT")) + sec("asset", t("assets"));
+      }
+      function setv() {
+        const sg = (k, v, a) =>
+          `<button data-a="${a}" data-v="${v}" class="${S.s[k] == v ? "on" : ""}">`;
+        return `<div class="cd"><label>${t("lang")}</label><div class="seg">${sg("lang", "ar", "s")}العربية</button>${sg("lang", "en", "s")}English</button></div>
+<label>${t("defM")}</label><div class="seg">${sg("method", "cash", "s")}${t("cash")}</button>${sg("method", "whish", "s")}${t("whish")}</button></div>
+<label>${t("sug")}</label><div class="seg"><button data-a="sug" data-v="1" class="${S.s.suggest ? "on" : ""}">ON</button><button data-a="sug" data-v="0" class="${S.s.suggest ? "" : "on"}">OFF</button></div></div>
+<div class="cd"><h3>${t("exp2")}</h3><div class="g">${["xlsx", "ods", "csv", "json"].map((f) => `<button class="bt" data-a="ex" data-f="${f}">${f.toUpperCase()}</button>`).join("")}</div>
+<h3 style="margin-top:14px">${t("imp")}</h3><input type="file" id="imp" accept=".ods,.xlsx,.xls,.csv,.json"></div>
+<div class="cd"><button class="bt d" style="width:100%" data-a="clr">${t("clr")}</button></div>`;
+      }
+      let lastView = view;
+      function render(opts = {}) {
+        const d = document.documentElement;
+        d.lang = S.s.lang;
+        d.dir = S.s.lang == "ar" ? "rtl" : "ltr";
+        const main = $("#app main");
+        const keepScroll = opts.keepScroll ?? view === lastView;
+        const scrollTop = keepScroll && main ? main.scrollTop : 0;
+        const v = { home, in: lists, out: lists, cap: capv, set: setv }[view]();
+        $("#app").innerHTML =
+          `<main>${v}</main>${(view != "home" && view != "set") || view == "home" ? `<button class="fab" data-a="add" aria-label="${t("add")}">${ic(IC.add)}</button>` : ""}<nav>${["home", "in", "out", "cap", "set"].map((k) => `<button data-a="nav" data-v="${k}" class="${view == k ? "on" : ""}">${ic(IC[k])}${t(k)}</button>`).join("")}</nav>`;
+        const nm = $("#app main");
+        if (nm) nm.scrollTop = scrollTop;
+        lastView = view;
+      }
+      function toast(m) {
+        let e = $("#tt");
+        if (e) e.remove();
+        e = document.createElement("div");
+        e.id = "tt";
+        e.textContent = m;
+        document.body.appendChild(e);
+        setTimeout(() => e.remove(), 3200);
+      }
+      function form(r, isNew) {
+        SH = { r, isNew };
+        const k = r.k,
+          io = k == "in" || k == "out",
+          sg = io && S.s.suggest ? types(k).slice(0, 8) : [];
+        $("#ov").innerHTML =
+          `<div class="ov"><div class="sh"><div class="row"><h3>${t(k == "asset" ? "asset" : k)}</h3><button class="bt s x" data-a="close">✕</button></div>
+${!isNew || io ? "" : `<div class="seg"><button data-a="fk" data-k="cap" class="${k == "cap" ? "on" : ""}">${t("cp")}</button><button data-a="fk" data-k="asset" class="${k == "asset" ? "on" : ""}">${t("asset")}</button></div>`}
+<div class="g"><div><label>${t("date")}</label><input id="fd" type="date" value="${r.date}"></div><div><label>${t("amount")} ($)</label><input id="fa" inputmode="decimal" value="${r.amount}" placeholder="0"></div></div>
+${io ? `<label>${t("type")}</label><input id="ft" value="${esc(r.type)}">${sg.length ? `<div class="chips">${sg.map((x) => `<button class="chip" data-a="chip" data-v="${esc(x)}">${esc(x)}</button>`).join("")}</div>` : ""}` : ""}
+<label>${k == "in" ? t("desc") : k == "asset" ? t("nm") : t("source")}</label><input id="fs" value="${esc(r.desc)}">
+${io ? `<div class="g"><div><label>${t("paid")}</label><input id="fp" inputmode="decimal" value="${r.paid}"></div><div><label>${t("rem")}</label><div id="fr" style="padding:9px 0"></div></div></div><label style="display:flex;gap:8px;align-items:center"><input id="ff" type="checkbox" style="width:20px;min-height:20px" ${r.paid === "" || r.paid == r.amount ? "checked" : ""}>${t("full")}</label>` : ""}
+${k != "asset" ? `<label>${t("method")}</label><div class="seg"><button data-a="fm" data-v="cash" class="${r.method == "cash" ? "on" : ""}">${t("cash")}</button><button data-a="fm" data-v="whish" class="${r.method == "whish" ? "on" : ""}">${t("whish")}</button></div>` : ""}
+<label>${t("note")}</label><input id="fn" value="${esc(r.note)}">
+<div class="row" style="margin-top:14px">${isNew ? "" : `<button class="bt d x" data-a="rm">${t("del")}</button>`}<button class="bt" data-a="ok">${t("save")}</button></div></div></div>`;
+        calcR();
+      }
+      function calcR() {
+        const a = parseFloat($("#fa")?.value) || 0,
+          f = $("#ff"),
+          p = $("#fp");
+        if (!f) return;
+        if (f.checked) p.value = a || "";
+        p.disabled = f.checked;
+        $("#fr").textContent = fm(a - (parseFloat(p.value) || 0));
+      }
+      const pn = (v) => parseFloat(String(v).replace(/[^\d.\-]/g, "")) || 0;
+      function ok() {
+        const { r, isNew } = SH,
+          io = r.k == "in" || r.k == "out",
+          a = pn($("#fa").value);
+        if (a <= 0 || !$("#fd").value) return toast(t("bad2"));
+        r.date = $("#fd").value;
+        r.amount = a;
+        r.desc = $("#fs").value.trim();
+        r.note = $("#fn").value.trim();
+        r.type = io ? $("#ft").value.trim() : "";
+        r.paid = io
+          ? $("#ff").checked
+            ? a
+            : Math.max(0, pn($("#fp").value))
+          : a;
+        if (isNew) {
+          r.id = Date.now() + "" + Math.random().toString(36).slice(2, 5);
+          S.d.push(r);
+        } else {
+          S.d[S.d.findIndex((x) => x.id == r.id)] = r;
+        }
+        persist();
+        close();
+        render();
+        toast(t("done"));
+      }
+      function close() {
+        $("#ov").innerHTML = "";
+        SH = null;
+      }
+      let tap = 0;
+      const A = {
+        nav: (b) => {
+          view = b.dataset.v;
+          F = { ...F, q: "", type: "", method: "", status: "" };
+          render();
+        },
+        add: () => {
+          const k = view == "cap" ? "cap" : view == "in" ? "in" : "out";
+          form(
+            {
+              k,
+              date: today(),
+              type: "",
+              desc: "",
+              amount: "",
+              paid: "",
+              method: S.s.method,
+              note: "",
+            },
+            1,
+          );
+        },
+        edit: (b) => form({ ...S.d.find((x) => x.id == b.dataset.id) }, 0),
+        close,
+        ok,
+        fk: (b) => {
+          SH.r.k = b.dataset.k;
+          form(SH.r, 1);
+        },
+        fm: (b) => {
+          SH.r.method = b.dataset.v;
+          document
+            .querySelectorAll("[data-a=fm]")
+            .forEach((x) => x.classList.toggle("on", x == b));
+        },
+        chip: (b) => {
+          $("#ft").value = b.dataset.v;
+        },
+        rm: (b) => {
+          if (!tap) {
+            tap = 1;
+            b.textContent = t("sure");
+            setTimeout(() => (tap = 0), 3000);
+            return;
+          }
+          tap = 0;
+          S.d = S.d.filter((x) => x.id != SH.r.id);
+          persist();
+          close();
+          render();
+        },
+        dir: () => {
+          F.dir *= -1;
+          render();
+        },
+        bk: (b) => {
+          bk = b.dataset.k;
+          render();
+        },
+        kd: (b) => {
+          F.kind = b.dataset.k;
+          F.type = "";
+          render();
+        },
+        s: (b) => {
+          S.s[
+            b.parentNode.previousElementSibling.textContent == t("lang")
+              ? "lang"
+              : "method"
+          ] = b.dataset.v;
+          persist();
+          render();
+        },
+        sug: (b) => {
+          S.s.suggest = b.dataset.v == "1";
+          persist();
+          render();
+        },
+        clr: (b) => {
+          if (!tap) {
+            tap = 1;
+            b.textContent = t("sure");
+            setTimeout(() => {
+              tap = 0;
+              render();
+            }, 3000);
+            return;
+          }
+          tap = 0;
+          S.d = [];
+          persist();
+          render();
+        },
+        ex: (b) => doExport(b.dataset.f),
+      };
+      document.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-a]");
+        if (b) A[b.dataset.a]?.(b);
+      });
+      document.addEventListener("input", (e) => {
+        if (e.target.id == "fa" || e.target.id == "fp") calcR();
+        const f = e.target.dataset.f;
+        if (f == "q") {
+          F.q = e.target.value;
+          $("#lst").innerHTML = listHtml(kinds());
+        }
+      });
+      document.addEventListener("change", (e) => {
+        const el = e.target;
+        if (el.id == "ff") calcR();
+        if (el.id == "imp") return doImport(el.files[0]);
+        const f = el.dataset.f;
+        if (!f || f == "q") return;
+        if (f == "per") per = el.value;
+        else if (f == "sort") F.sort = el.value;
+        else F[f] = el.value;
+        if (f == "per" || f == "sort") render();
+        else $("#lst").innerHTML = listHtml(kinds());
+      });
+      async function saveFile(name, data, mime) {
+        let dl = null;
+        try {
+          dl = window.claude && (await claude.use("downloads"));
+        } catch (e) {}
+        const blob = new Blob([data], { type: mime });
+        if (dl) {
+          try {
+            await dl.save({ filename: name, data: blob });
+          } catch (e) {
+            toast(t("nosave") + (e.code || ""));
+          }
+          return;
+        }
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      }
+      function doExport(f) {
+        const g = (k) =>
+            S.d
+              .filter((x) => x.k == k)
+              .sort((a, b) => a.date.localeCompare(b.date)),
+          stamp = today(),
+          P = S.d;
+        if (f == "json")
+          return saveFile(
+            "ma2wa-backup-" + stamp + ".json",
+            JSON.stringify({ v: 1, d: S.d }),
+            "application/json",
+          );
+        const X = XLSX,
+          rows = (k, l) => [
+            [
+              "التاريخ",
+              "النوع",
+              l,
+              "المبلغ",
+              "واصل",
+              "باقي",
+              "ملاحظات",
+              "طريقة الدفع",
+            ],
+            ...g(k).map((x) => [
+              fx(x.date),
+              x.type,
+              x.desc,
+              x.amount,
+              x.paid,
+              rm(x),
+              x.note,
+              x.method,
+            ]),
+            [
+              "المجموع",
+              "",
+              "",
+              sum(g(k), am),
+              sum(g(k), (x) => x.paid),
+              sum(g(k), rm),
+            ],
+          ];
+        if (f == "csv") {
+          const ws = X.utils.aoa_to_sheet([
+            [
+              "kind",
+              "date",
+              "type",
+              "desc",
+              "amount",
+              "paid",
+              "method",
+              "note",
+            ],
+            ...S.d.map((x) => [
+              x.k,
+              x.date,
+              x.type,
+              x.desc,
+              x.amount,
+              x.paid,
+              x.method,
+              x.note,
+            ]),
+          ]);
+          return saveFile(
+            "ma2wa-" + stamp + ".csv",
+            "\ufeff" + X.utils.sheet_to_csv(ws),
+            "text/csv",
+          );
+        }
+        const s = stats(P),
+          wb = X.utils.book_new(),
+          add = (n, a) =>
+            X.utils.book_append_sheet(wb, X.utils.aoa_to_sheet(a), n);
+        add("المقبوضات", rows("in", "الشرح"));
+        add("المدفوعات", rows("out", "المصدر"));
+        add("راس المال", [
+          ["رأس المال الأساسي"],
+          ["التاريخ", "المبلغ", "المصدر", "ملاحظات", "طريقة الدفع"],
+          ...g("cap").map((x) => [
+            fx(x.date),
+            x.amount,
+            x.desc,
+            x.note,
+            x.method,
+          ]),
+          [],
+          ["", s.cap, "مجموع"],
+          [],
+          ["اﻷصول", "", "الموجودات"],
+          ...g("asset").map((x) => [fx(x.date), x.amount, x.desc, x.note]),
+          [],
+          ["", sum(g("asset"), am), "المجموع"],
+        ]);
+        add("التصفية", [
+          [],
+          ["", "راس مال", s.cap],
+          ["", "مدفوعات", s.exp],
+          ["", "المقبوضات", s.inc],
+          ["", "الصافي", s.net],
+          ["", "كاش", s.cash],
+          ["", "Whish", s.whish],
+        ]);
+        wb.Workbook = { Views: [{ RTL: true }] };
+        saveFile(
+          "ma2wa-" + stamp + "." + f,
+          X.write(wb, { bookType: f, type: "array" }),
+          "application/octet-stream",
+        );
+      }
+      function pd(v) {
+        if (v instanceof Date)
+          return new Date(+v + 43200000).toISOString().slice(0, 10);
+        if (typeof v == "number") {
+          const o = XLSX.SSF.parse_date_code(v);
+          return o
+            ? o.y +
+                "-" +
+                String(o.m).padStart(2, "0") +
+                "-" +
+                String(o.d).padStart(2, "0")
+            : null;
+        }
+        const n = String(v || "").match(/\d+/g);
+        if (!n || n.length < 3) return null;
+        let [a, b, c] = n;
+        if (a.length == 4) [a, c] = [c, a];
+        if (+b > 12 || +b < 1 || +a > 31 || c.length != 4) return null;
+        return c + "-" + b.padStart(2, "0") + "-" + a.padStart(2, "0");
+      }
+      async function doImport(file) {
+        if (!file) return;
+        let add = 0,
+          skip = 0;
+        const key = (x) => [x.k, x.date, x.type, x.desc, x.amount].join("|"),
+          seen = new Set(S.d.map(key));
+        const push = (x) => {
+          if (!x.date || !(x.amount > 0)) return;
+          x.id = Date.now() + "" + Math.random().toString(36).slice(2, 6);
+          x.paid = x.paid ?? x.amount;
+          x.method = /whish/i.test(x.method) ? "whish" : "cash";
+          x.type = x.type || "";
+          x.desc = x.desc || "";
+          x.note = x.note || "";
+          if (seen.has(key(x))) skip++;
+          else {
+            seen.add(key(x));
+            S.d.push(x);
+            add++;
+          }
+        };
+        try {
+          if (/\.json$/i.test(file.name)) {
+            (JSON.parse(await file.text()).d || []).forEach((x) =>
+              push({ ...x }),
+            );
+          } else {
+            const wb = XLSX.read(await file.arrayBuffer(), {
+              type: "array",
+              cellDates: true,
+            });
+            for (const n of wb.SheetNames) {
+              const R = XLSX.utils.sheet_to_json(wb.Sheets[n], {
+                header: 1,
+                raw: true,
+                defval: "",
+              });
+              const nm = n.trim();
+              if (R[0] && R[0][0] == "kind") {
+                R.slice(1).forEach((r) =>
+                  push({
+                    k: r[0],
+                    date: pd(r[1]),
+                    type: r[2],
+                    desc: String(r[3]),
+                    amount: pn(r[4]),
+                    paid: pn(r[5]),
+                    method: String(r[6]),
+                    note: String(r[7]),
+                  }),
+                );
+              } else if (nm == "المقبوضات" || nm == "المدفوعات") {
+                const k = nm == "المقبوضات" ? "in" : "out";
+                R.forEach((r) => {
+                  const d = pd(r[0]);
+                  if (!d) return;
+                  const a = pn(r[3]);
+                  push({
+                    k,
+                    date: d,
+                    type: String(r[1]),
+                    desc: String(r[2]),
+                    amount: a,
+                    paid: r[4] === "" ? a : pn(r[4]),
+                    note: String(r[6]),
+                    method: String(r[7]),
+                  });
+                });
+              } else if (nm == "راس المال") {
+                let m = "cap";
+                R.forEach((r) => {
+                  if (String(r[0]).includes("صو")) {
+                    m = "asset";
+                    return;
+                  }
+                  const d = pd(r[0]);
+                  if (!d) return;
+                  push({
+                    k: m,
+                    date: d,
+                    amount: pn(r[1]),
+                    desc: String(r[2]),
+                    note: String(r[3]),
+                    method: String(r[4]),
+                    type: "",
+                  });
+                });
+              }
+            }
+          }
+          persist();
+          render();
+          toast(t("imported").replace("%a", add).replace("%s", skip));
+        } catch (e) {
+          toast(t("bad"));
+        }
+      }
+      render();
+      if ("serviceWorker" in navigator)
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+    </script>
+  </body>
+</html>
