@@ -422,7 +422,6 @@
           empty: "لا توجد بيانات بعد. اضغط + للإضافة.",
           lang: "اللغة",
           defM: "طريقة الدفع الافتراضية",
-          sug: "اقتراح الأنواع السابقة",
           exp2: "تصدير",
           imp: "استيراد (ods, xlsx, csv, json)",
           clr: "حذف كل البيانات",
@@ -487,7 +486,6 @@
           empty: "Nothing here yet. Tap + to add.",
           lang: "Language",
           defM: "Default payment method",
-          sug: "Suggest previous types",
           exp2: "Export",
           imp: "Import (ods, xlsx, csv, json)",
           clr: "Delete all data",
@@ -527,11 +525,10 @@
       try {
         S = JSON.parse(localStorage.getItem(KEY));
       } catch (e) {}
-      S = S || { s: { lang: "ar", method: "cash", suggest: true }, d: [] };
+      S = S || { s: { lang: "ar", method: "cash" }, d: [] };
       S.s = {
         lang: "ar",
         method: "cash",
-        suggest: true,
         homePeriod: "month",
         homeAdd: "out",
         theme: "system",
@@ -792,7 +789,6 @@
         return `<div class="cd"><label>${t("lang")}</label><div class="seg">${sg("lang", "ar", "s")}العربية</button>${sg("lang", "en", "s")}English</button></div>
 <label>${t("theme")}</label><div class="seg">${sg("theme", "system", "s")}${t("system")}</button>${sg("theme", "light", "s")}${t("light")}</button>${sg("theme", "dark", "s")}${t("dark")}</button></div>
 <label>${t("defM")}</label><div class="seg">${sg("method", "cash", "s")}${t("cash")}</button>${sg("method", "whish", "s")}${t("whish")}</button></div>
-<label>${t("sug")}</label><div class="seg"><button data-a="sug" data-v="1" class="${S.s.suggest ? "on" : ""}">ON</button><button data-a="sug" data-v="0" class="${S.s.suggest ? "" : "on"}">OFF</button></div>
 <label>${t("defPeriod")}</label><div class="seg">${sg("homePeriod", "month", "s")}${t("month")}</button>${sg("homePeriod", "all", "s")}${t("all")}</button></div>
 <label>${t("defHomeAdd")}</label><div class="seg">${sg("homeAdd", "in", "s")}${t("in")}</button>${sg("homeAdd", "out", "s")}${t("out")}</button>${sg("homeAdd", "cap", "s")}${t("cap")}</button></div></div>
 <div class="cd"><h3>${t("exp2")}</h3><div class="g">${["xlsx", "ods", "csv", "json"].map((f) => `<button class="bt" data-a="ex" data-f="${f}">${f.toUpperCase()}</button>`).join("")}</div>
@@ -835,7 +831,7 @@
         SH = { r, isNew };
         const k = r.k,
           io = k == "in" || k == "out",
-          sg = io && S.s.suggest ? types(k).slice(0, 8) : [];
+          sg = io ? types(k).slice(0, 8) : [];
         $("#ov").innerHTML =
           `<div class="ov"><div class="sh"><div class="row"><h3>${t(k == "asset" ? "asset" : k)}</h3><button class="bt s x" data-a="close">✕</button></div>
 ${!isNew || io ? "" : `<div class="seg"><button data-a="fk" data-k="cap" class="${k == "cap" ? "on" : ""}">${t("cp")}</button><button data-a="fk" data-k="asset" class="${k == "asset" ? "on" : ""}">${t("asset")}</button></div>`}
@@ -978,11 +974,6 @@ ${k != "asset" ? `<label>${t("method")}</label><div class="seg"><button data-a="
                       : "method";
           S.s[key] = b.dataset.v;
           if (key === "homePeriod") per = S.s.homePeriod === "month" ? monthNow() : "all";
-          persist();
-          render();
-        },
-        sug: (b) => {
-          S.s.suggest = b.dataset.v == "1";
           persist();
           render();
         },
