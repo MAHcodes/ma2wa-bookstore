@@ -434,6 +434,12 @@
           nm: "اسم الأصل",
           latest: "الأحدث",
           asc: "تصاعدي",
+          descOrder: "تنازلي",
+          month: "هذا الشهر",
+          defPeriod: "الفترة الافتراضية للرئيسية",
+          defSort: "الترتيب الافتراضي للقوائم",
+          sortDir: "اتجاه الترتيب",
+          defHomeAdd: "نوع الإضافة الافتراضي من الرئيسية",
           bad2: "أدخل مبلغاً صحيحاً",
         },
         en: {
@@ -492,6 +498,12 @@
           nm: "Asset name",
           latest: "Latest",
           asc: "Ascending",
+          descOrder: "Descending",
+          month: "This month",
+          defPeriod: "Default home period",
+          defSort: "Default list sort",
+          sortDir: "Sort direction",
+          defHomeAdd: "Default add type from Home",
           bad2: "Enter a valid amount",
         },
       };
@@ -514,6 +526,20 @@
         S = JSON.parse(localStorage.getItem(KEY));
       } catch (e) {}
       S = S || { s: { lang: "ar", method: "cash", suggest: true }, d: [] };
+      S.s = {
+        lang: "ar",
+        method: "cash",
+        suggest: true,
+        homePeriod: "month",
+        sort: "date",
+        sortDir: -1,
+        homeAdd: "out",
+        ...(S.s || {}),
+      };
+      if (!["all", "month"].includes(S.s.homePeriod)) S.s.homePeriod = "month";
+      if (!["date", "amount", "type"].includes(S.s.sort)) S.s.sort = "date";
+      if (S.s.sortDir !== 1 && S.s.sortDir !== -1) S.s.sortDir = -1;
+      if (!["in", "out", "cap"].includes(S.s.homeAdd)) S.s.homeAdd = "out";
       const persist = () => {
         try {
           localStorage.setItem(KEY, JSON.stringify(S));
@@ -562,15 +588,16 @@
         add: "M12 5v14M5 12h14",
       };
 
+      const monthNow = () => today().slice(0, 7);
       let view = "home",
-        per = "all",
+        per = S.s.homePeriod === "month" ? monthNow() : "all",
         F = {
           q: "",
           type: "",
           method: "",
           status: "",
-          sort: "date",
-          dir: -1,
+          sort: S.s.sort,
+          dir: S.s.sortDir,
           kind: "all",
         },
         bk = "out",
@@ -720,10 +747,16 @@
 <details style="margin-bottom:8px"><summary class="mu">${t("filters")}</summary><div class="g"><div><label>${t("type")}</label><select data-f="type"><option value="">${t("all")}</option>${ty.map((x) => `<option ${F.type == x ? "selected" : ""}>${esc(x)}</option>`).join("")}</select></div><div><label>${t("method")}</label><select data-f="method"><option value="">${t("all")}</option><option value="cash" ${F.method == "cash" ? "selected" : ""}>${t("cash")}</option><option value="whish" ${F.method == "whish" ? "selected" : ""}>${t("whish")}</option></select></div><div><label>${t("status")}</label><select data-f="status"><option value="">${t("all")}</option><option value="unpaid" ${F.status == "unpaid" ? "selected" : ""}>${t("unpaid")}</option><option value="paid" ${F.status == "paid" ? "selected" : ""}>${t("paid")}</option></select></div></div></details>`;
       }
       const perSel = () => {
-        const ms = [...new Set(S.d.map((x) => x.date.slice(0, 7)))]
+        const ms = [
+          ...new Set(
+            S.d
+              .map((x) => x.date.slice(0, 7))
+              .concat(per && per !== "all" ? [per] : []),
+          ),
+        ]
           .sort()
           .reverse();
-        return `<select data-f="per" aria-label="${t("period")}"><option value="all">${t("all")}</option>${ms.map((m) => `<option value="${m}" ${per == m ? "selected" : ""}>${m.slice(5)}/${m.slice(0, 4)}</option>`).join("")}</select>`;
+        return `<select data-f="per" aria-label="${t("period")}"><option value="all" ${per == "all" ? "selected" : ""}>${t("all")}</option>${ms.map((m) => `<option value="${m}" ${per == m ? "selected" : ""}>${m.slice(5)}/${m.slice(0, 4)}</option>`).join("")}</select>`;
       };
       function home() {
         const s = stats(S.d.filter(inP));
@@ -758,7 +791,11 @@
           `<button data-a="${a}" data-v="${v}" class="${S.s[k] == v ? "on" : ""}">`;
         return `<div class="cd"><label>${t("lang")}</label><div class="seg">${sg("lang", "ar", "s")}العربية</button>${sg("lang", "en", "s")}English</button></div>
 <label>${t("defM")}</label><div class="seg">${sg("method", "cash", "s")}${t("cash")}</button>${sg("method", "whish", "s")}${t("whish")}</button></div>
-<label>${t("sug")}</label><div class="seg"><button data-a="sug" data-v="1" class="${S.s.suggest ? "on" : ""}">ON</button><button data-a="sug" data-v="0" class="${S.s.suggest ? "" : "on"}">OFF</button></div></div>
+<label>${t("sug")}</label><div class="seg"><button data-a="sug" data-v="1" class="${S.s.suggest ? "on" : ""}">ON</button><button data-a="sug" data-v="0" class="${S.s.suggest ? "" : "on"}">OFF</button></div>
+<label>${t("defPeriod")}</label><div class="seg">${sg("homePeriod", "month", "s")}${t("month")}</button>${sg("homePeriod", "all", "s")}${t("all")}</button></div>
+<label>${t("defSort")}</label><div class="seg">${sg("sort", "date", "s")}${t("date")}</button>${sg("sort", "amount", "s")}${t("amount")}</button>${sg("sort", "type", "s")}${t("type")}</button></div>
+<label>${t("sortDir")}</label><div class="seg"><button data-a="sdir" data-v="-1" class="${S.s.sortDir == -1 ? "on" : ""}">${S.s.sort === "date" ? t("latest") : t("descOrder")}</button><button data-a="sdir" data-v="1" class="${S.s.sortDir == 1 ? "on" : ""}">${t("asc")}</button></div>
+<label>${t("defHomeAdd")}</label><div class="seg">${sg("homeAdd", "in", "s")}${t("in")}</button>${sg("homeAdd", "out", "s")}${t("out")}</button>${sg("homeAdd", "cap", "s")}${t("cap")}</button></div></div>
 <div class="cd"><h3>${t("exp2")}</h3><div class="g">${["xlsx", "ods", "csv", "json"].map((f) => `<button class="bt" data-a="ex" data-f="${f}">${f.toUpperCase()}</button>`).join("")}</div>
 <h3 style="margin-top:14px">${t("imp")}</h3><input type="file" id="imp" accept=".ods,.xlsx,.xls,.csv,.json"></div>
 <div class="cd"><button class="bt d" style="width:100%" data-a="clr">${t("clr")}</button></div>`;
@@ -852,7 +889,16 @@ ${k != "asset" ? `<label>${t("method")}</label><div class="seg"><button data-a="
           render();
         },
         add: () => {
-          const k = view == "cap" ? "cap" : view == "in" ? "in" : "out";
+          const k =
+            view == "cap"
+              ? "cap"
+              : view == "in"
+                ? "in"
+                : view == "out"
+                  ? "out"
+                  : F.kind == "in" || F.kind == "out"
+                    ? F.kind
+                    : S.s.homeAdd;
           form(
             {
               k,
@@ -910,11 +956,28 @@ ${k != "asset" ? `<label>${t("method")}</label><div class="seg"><button data-a="
           render();
         },
         s: (b) => {
-          S.s[
-            b.parentNode.previousElementSibling.textContent == t("lang")
+          const label = b.parentNode.previousElementSibling.textContent;
+          const key =
+            label == t("lang")
               ? "lang"
-              : "method"
-          ] = b.dataset.v;
+              : label == t("defM")
+                ? "method"
+                : label == t("defPeriod")
+                  ? "homePeriod"
+                  : label == t("defSort")
+                    ? "sort"
+                    : label == t("defHomeAdd")
+                      ? "homeAdd"
+                      : "method";
+          S.s[key] = b.dataset.v;
+          if (key === "homePeriod") per = S.s.homePeriod === "month" ? monthNow() : "all";
+          if (key === "sort") F.sort = S.s.sort;
+          persist();
+          render();
+        },
+        sdir: (b) => {
+          S.s.sortDir = +b.dataset.v;
+          F.dir = S.s.sortDir;
           persist();
           render();
         },
