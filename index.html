@@ -440,6 +440,11 @@
           defSort: "الترتيب الافتراضي للقوائم",
           sortDir: "اتجاه الترتيب",
           defHomeAdd: "نوع الإضافة الافتراضي من الرئيسية",
+          theme: "المظهر",
+          system: "تلقائي",
+          light: "فاتح",
+          dark: "داكن",
+          currency: "رمز العملة",
           bad2: "أدخل مبلغاً صحيحاً",
         },
         en: {
@@ -504,6 +509,11 @@
           defSort: "Default list sort",
           sortDir: "Sort direction",
           defHomeAdd: "Default add type from Home",
+          theme: "Theme",
+          system: "System",
+          light: "Light",
+          dark: "Dark",
+          currency: "Currency symbol",
           bad2: "Enter a valid amount",
         },
       };
@@ -534,12 +544,17 @@
         sort: "date",
         sortDir: -1,
         homeAdd: "out",
+        theme: "system",
+        currency: "$",
         ...(S.s || {}),
       };
       if (!["all", "month"].includes(S.s.homePeriod)) S.s.homePeriod = "month";
       if (!["date", "amount", "type"].includes(S.s.sort)) S.s.sort = "date";
       if (S.s.sortDir !== 1 && S.s.sortDir !== -1) S.s.sortDir = -1;
       if (!["in", "out", "cap"].includes(S.s.homeAdd)) S.s.homeAdd = "out";
+      if (!["system", "light", "dark"].includes(S.s.theme)) S.s.theme = "system";
+      if (typeof S.s.currency !== "string" || !S.s.currency.trim()) S.s.currency = "$";
+      S.s.currency = S.s.currency.trim().slice(0, 8);
       const persist = () => {
         try {
           localStorage.setItem(KEY, JSON.stringify(S));
@@ -551,7 +566,7 @@
         rm = (x) => x.amount - x.paid;
       const fm = (n) =>
         (n < 0 ? "-" : "") +
-        "$" +
+        S.s.currency +
         Math.abs(Math.round(n * 100) / 100).toLocaleString("en-US", {
           maximumFractionDigits: 2,
         });
@@ -790,6 +805,8 @@
         const sg = (k, v, a) =>
           `<button data-a="${a}" data-v="${v}" class="${S.s[k] == v ? "on" : ""}">`;
         return `<div class="cd"><label>${t("lang")}</label><div class="seg">${sg("lang", "ar", "s")}العربية</button>${sg("lang", "en", "s")}English</button></div>
+<label>${t("theme")}</label><div class="seg">${sg("theme", "system", "s")}${t("system")}</button>${sg("theme", "light", "s")}${t("light")}</button>${sg("theme", "dark", "s")}${t("dark")}</button></div>
+<label>${t("currency")}</label><input id="scur" value="${esc(S.s.currency)}" maxlength="8" placeholder="$">
 <label>${t("defM")}</label><div class="seg">${sg("method", "cash", "s")}${t("cash")}</button>${sg("method", "whish", "s")}${t("whish")}</button></div>
 <label>${t("sug")}</label><div class="seg"><button data-a="sug" data-v="1" class="${S.s.suggest ? "on" : ""}">ON</button><button data-a="sug" data-v="0" class="${S.s.suggest ? "" : "on"}">OFF</button></div>
 <label>${t("defPeriod")}</label><div class="seg">${sg("homePeriod", "month", "s")}${t("month")}</button>${sg("homePeriod", "all", "s")}${t("all")}</button></div>
@@ -801,10 +818,18 @@
 <div class="cd"><button class="bt d" style="width:100%" data-a="clr">${t("clr")}</button></div>`;
       }
       let lastView = view;
+      function applyTheme() {
+        const d = document.documentElement;
+        if (S.s.theme === "light" || S.s.theme === "dark") d.dataset.theme = S.s.theme;
+        else delete d.dataset.theme;
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.content = "#052091";
+      }
       function render(opts = {}) {
         const d = document.documentElement;
         d.lang = S.s.lang;
         d.dir = S.s.lang == "ar" ? "rtl" : "ltr";
+        applyTheme();
         const main = $("#app main");
         const keepScroll = opts.keepScroll ?? view === lastView;
         const scrollTop = keepScroll && main ? main.scrollTop : 0;
@@ -960,15 +985,17 @@ ${k != "asset" ? `<label>${t("method")}</label><div class="seg"><button data-a="
           const key =
             label == t("lang")
               ? "lang"
-              : label == t("defM")
-                ? "method"
-                : label == t("defPeriod")
-                  ? "homePeriod"
-                  : label == t("defSort")
-                    ? "sort"
-                    : label == t("defHomeAdd")
-                      ? "homeAdd"
-                      : "method";
+              : label == t("theme")
+                ? "theme"
+                : label == t("defM")
+                  ? "method"
+                  : label == t("defPeriod")
+                    ? "homePeriod"
+                    : label == t("defSort")
+                      ? "sort"
+                      : label == t("defHomeAdd")
+                        ? "homeAdd"
+                        : "method";
           S.s[key] = b.dataset.v;
           if (key === "homePeriod") per = S.s.homePeriod === "month" ? monthNow() : "all";
           if (key === "sort") F.sort = S.s.sort;
@@ -1009,6 +1036,14 @@ ${k != "asset" ? `<label>${t("method")}</label><div class="seg"><button data-a="
       });
       document.addEventListener("input", (e) => {
         if (e.target.id == "fa" || e.target.id == "fp") calcR();
+        if (e.target.id == "scur") {
+          S.s.currency = e.target.value.trim().slice(0, 8) || "$";
+          persist();
+          render();
+          const c = $("#scur");
+          if (c) { c.focus(); c.selectionStart = c.selectionEnd = c.value.length; }
+          return;
+        }
         const f = e.target.dataset.f;
         if (f == "q") {
           F.q = e.target.value;
