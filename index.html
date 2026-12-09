@@ -144,6 +144,126 @@
         font-weight: 700;
         line-height: 1.2;
       }
+      .hero.bal {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+        align-items: stretch;
+      }
+      .hero.bal .bal-top {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 112px;
+        gap: 12px;
+        align-items: stretch;
+      }
+      .hero.bal .bal-main {
+        min-width: 0;
+        min-height: 108px;
+        display: flex;
+        flex-direction: column;
+      }
+      .hero.bal .bal-tabs {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4px;
+        padding: 4px;
+        margin-bottom: 12px;
+        background: #061a75;
+        border: 1px solid #24409b;
+        border-radius: 12px;
+      }
+      .hero.bal .bal-tabs button {
+        border: 0;
+        border-radius: 9px;
+        padding: 8px;
+        background: transparent;
+        color: #c9d2f5;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .hero.bal .bal-tabs button.on {
+        background: #fdd32f;
+        color: #0b1535;
+      }
+      .hero.bal .bal-big {
+        font-size: 32px;
+        font-weight: 700;
+        line-height: 1.15;
+        margin-top: 2px;
+        white-space: nowrap;
+      }
+      .hero.bal .bal-piece {
+        background: #08218a;
+        border: 1px solid #24409b;
+        border-radius: 14px;
+        padding: 8px 10px;
+        min-width: 0;
+      }
+      .hero.bal .bal-piece > span {
+        display: block;
+        font-size: 10px;
+        color: #c9d2f5;
+        margin-bottom: 2px;
+      }
+      .hero.bal .bal-piece b {
+        font-size: 15px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .hero.bal .bal-piece.rec b {
+        color: #3ddc97;
+      }
+      .hero.bal .bal-piece.pay b {
+        color: #ff7b70;
+      }
+      .hero.bal .bal-side {
+        min-width: 0;
+        display: grid;
+        grid-template-rows: 1fr 1fr;
+        gap: 8px;
+        align-content: start;
+      }
+      .hero.bal .bal-methods {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-top: auto;
+      }
+      .hero.bal .bal-method {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background: #08218a;
+        border: 1px solid #24409b;
+        border-radius: 14px;
+        padding: 8px 10px;
+        min-width: 0;
+      }
+      .hero.bal .bal-method > span {
+        font-size: 10px;
+        color: #c9d2f5;
+      }
+      .hero.bal .bal-method b {
+        font-size: 14px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .hero.bal.after .bal-top {
+        min-height: 123px;
+      }
+      @media (max-width: 380px) {
+        .hero.bal .bal-top {
+          grid-template-columns: 1fr;
+        }
+        .hero.bal .bal-side {
+          grid-template-columns: 1fr 1fr;
+          grid-template-rows: auto;
+        }
+        .hero.bal.after .bal-top {
+          min-height: 108px;
+        }
+      }
       .g {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -386,6 +506,8 @@
           cap: "رأس المال",
           set: "الإعدادات",
           net: "الصافي",
+          current: "الرصيد الحالي",
+          afterPaid: "بعد السداد",
           cash: "كاش",
           whish: "Whish",
           inc: "إجمالي المقبوضات",
@@ -424,7 +546,6 @@
           defM: "طريقة الدفع الافتراضية",
           exp2: "تصدير",
           imp: "استيراد (ods, xlsx, csv, json)",
-          clr: "حذف كل البيانات",
           done: "تم",
           imported: "تمت إضافة %a وتخطي %s مكرر",
           bad: "تعذر قراءة الملف",
@@ -435,12 +556,12 @@
           asc: "تصاعدي",
           month: "هذا الشهر",
           defPeriod: "الفترة الافتراضية للرئيسية",
-          defHomeAdd: "نوع الإضافة الافتراضي من الرئيسية",
           theme: "المظهر",
           system: "تلقائي",
           light: "فاتح",
           dark: "داكن",
           bad2: "أدخل مبلغاً صحيحاً",
+          backAgain: "اضغط رجوع مرة أخرى للإغلاق",
         },
         en: {
           app: "Ma2wa",
@@ -450,6 +571,8 @@
           cap: "Capital",
           set: "Settings",
           net: "Net balance",
+          current: "Current balance",
+          afterPaid: "After paid",
           cash: "Cash",
           whish: "Whish",
           inc: "Total income",
@@ -488,7 +611,6 @@
           defM: "Default payment method",
           exp2: "Export",
           imp: "Import (ods, xlsx, csv, json)",
-          clr: "Delete all data",
           done: "Done",
           imported: "Added %a, skipped %s duplicates",
           bad: "Could not read the file",
@@ -499,12 +621,12 @@
           asc: "Ascending",
           month: "This month",
           defPeriod: "Default home period",
-          defHomeAdd: "Default add type from Home",
           theme: "Theme",
           system: "System",
           light: "Light",
           dark: "Dark",
           bad2: "Enter a valid amount",
+          backAgain: "Press back again to exit",
         },
       };
       const $ = (s) => document.querySelector(s),
@@ -530,12 +652,10 @@
         lang: "ar",
         method: "cash",
         homePeriod: "month",
-        homeAdd: "out",
         theme: "system",
         ...(S.s || {}),
       };
       if (!["all", "month"].includes(S.s.homePeriod)) S.s.homePeriod = "month";
-      if (!["in", "out", "cap"].includes(S.s.homeAdd)) S.s.homeAdd = "out";
       if (!["system", "light", "dark"].includes(S.s.theme)) S.s.theme = "system";
       const persist = () => {
         try {
@@ -545,7 +665,11 @@
       const t = (k) => L[S.s.lang][k] || k,
         sum = (a, f) => a.reduce((s, x) => s + f(x), 0),
         am = (x) => x.amount,
-        rm = (x) => x.amount - x.paid;
+        paidOf = (x) =>
+          x.paid == null || x.paid === ""
+            ? Number(x.amount) || 0
+            : Number(x.paid) || 0,
+        rm = (x) => x.amount - paidOf(x);
       const fm = (n) =>
         (n < 0 ? "-" : "") +
         "$" +
@@ -619,6 +743,19 @@
           ) +
           sum(
             I.filter((x) => x.method == q),
+            paidOf,
+          ) -
+          sum(
+            O.filter((x) => x.method == q),
+            paidOf,
+          );
+        const mf = (q) =>
+          sum(
+            C.filter((x) => x.method == q),
+            am,
+          ) +
+          sum(
+            I.filter((x) => x.method == q),
             am,
           ) -
           sum(
@@ -627,16 +764,21 @@
           );
         const cap = sum(C, am),
           inc = sum(I, am),
-          exp = sum(O, am);
+          exp = sum(O, am),
+          rec = sum(I, rm),
+          pay = sum(O, rm);
         return {
           cap,
           inc,
           exp,
+          current: cap + sum(I, paidOf) - sum(O, paidOf),
           net: cap + inc - exp,
           cash: m("cash"),
           whish: m("whish"),
-          rec: sum(I, rm),
-          pay: sum(O, rm),
+          cashAfter: mf("cash"),
+          whishAfter: mf("whish"),
+          rec,
+          pay,
         };
       }
       const types = (k) => {
@@ -757,8 +899,14 @@
       };
       function home() {
         const s = stats(S.d.filter(inP));
+        const cur = balTab != "after";
+        const bal = cur ? s.current : s.net;
+        const rec = cur ? s.rec : 0;
+        const pay = cur ? s.pay : 0;
+        const cash = cur ? s.cash : s.cashAfter;
+        const whish = cur ? s.whish : s.whishAfter;
         return `<div class="row" style="margin-bottom:10px"><b class="x">${t("period")}</b>${perSel()}</div>
-<div class="cd hero"><small>${t("net")}</small><div class="big">${nn(s.net)}</div><div class="row" style="margin-top:6px"><small>${t("cash")}: ${nn(s.cash)}</small><small>${t("whish")}: ${nn(s.whish)}</small></div></div>
+<div class="cd hero bal${cur ? "" : " after"}"><div class="bal-tabs"><button data-a="btab" data-v="current" class="${cur ? "on" : ""}">${t("current")}</button><button data-a="btab" data-v="after" class="${cur ? "" : "on"}">${t("afterPaid")}</button></div><div class="bal-top"><div class="bal-main"><div class="bal-big">${nn(bal)}</div><div class="bal-methods"><div class="bal-method"><span>${t("cash")}</span><b>${nn(cash)}</b></div><div class="bal-method"><span>${t("whish")}</span><b>${nn(whish)}</b></div></div></div><div class="bal-side">${cur ? `<div class="bal-piece rec"><span>${t("rec")}</span><b>${nn(rec)}</b></div><div class="bal-piece pay"><span>${t("pay")}</span><b>${nn(pay)}</b></div>` : ""}</div></div></div>
 <div class="g"><div class="cd"><small>${t("inc")}</small><div class="in"><b>${nn(s.inc)}</b></div></div><div class="cd"><small>${t("exp")}</small><div class="out"><b>${nn(s.exp)}</b></div></div><div class="cd"><small>${t("capT")}</small><div><b>${nn(s.cap)}</b></div></div><div class="cd"><small>${t("rec")} / ${t("pay")}</small><div><b class="in">${nn(s.rec)}</b> / <b class="out">${nn(s.pay)}</b></div></div></div>
 <div class="cd"><h3>${t("monthly")}</h3>${bars() || `<div class="em">—</div>`}</div>
 <div class="cd"><div class="row"><h3>${t("byType")}</h3><div class="seg x" style="width:60%"><button data-a="bk" data-k="out" class="${bk == "out" ? "on" : ""}">${t("out")}</button><button data-a="bk" data-k="in" class="${bk == "in" ? "on" : ""}">${t("in")}</button></div></div><div id="tb">${typeBars()}</div></div>
@@ -789,11 +937,9 @@
         return `<div class="cd"><label>${t("lang")}</label><div class="seg">${sg("lang", "ar", "s")}العربية</button>${sg("lang", "en", "s")}English</button></div>
 <label>${t("theme")}</label><div class="seg">${sg("theme", "system", "s")}${t("system")}</button>${sg("theme", "light", "s")}${t("light")}</button>${sg("theme", "dark", "s")}${t("dark")}</button></div>
 <label>${t("defM")}</label><div class="seg">${sg("method", "cash", "s")}${t("cash")}</button>${sg("method", "whish", "s")}${t("whish")}</button></div>
-<label>${t("defPeriod")}</label><div class="seg">${sg("homePeriod", "month", "s")}${t("month")}</button>${sg("homePeriod", "all", "s")}${t("all")}</button></div>
-<label>${t("defHomeAdd")}</label><div class="seg">${sg("homeAdd", "in", "s")}${t("in")}</button>${sg("homeAdd", "out", "s")}${t("out")}</button>${sg("homeAdd", "cap", "s")}${t("cap")}</button></div></div>
+<label>${t("defPeriod")}</label><div class="seg">${sg("homePeriod", "month", "s")}${t("month")}</button>${sg("homePeriod", "all", "s")}${t("all")}</button></div></div>
 <div class="cd"><h3>${t("exp2")}</h3><div class="g">${["xlsx", "ods", "csv", "json"].map((f) => `<button class="bt" data-a="ex" data-f="${f}">${f.toUpperCase()}</button>`).join("")}</div>
-<h3 style="margin-top:14px">${t("imp")}</h3><input type="file" id="imp" accept=".ods,.xlsx,.xls,.csv,.json"></div>
-<div class="cd"><button class="bt d" style="width:100%" data-a="clr">${t("clr")}</button></div>`;
+<h3 style="margin-top:14px">${t("imp")}</h3><input type="file" id="imp" accept=".ods,.xlsx,.xls,.csv,.json"></div>`;
       }
       let lastView = view;
       function applyTheme() {
@@ -813,7 +959,7 @@
         const scrollTop = keepScroll && main ? main.scrollTop : 0;
         const v = { home, in: lists, out: lists, cap: capv, set: setv }[view]();
         $("#app").innerHTML =
-          `<main>${v}</main>${(view != "home" && view != "set") || view == "home" ? `<button class="fab" data-a="add" aria-label="${t("add")}">${ic(IC.add)}</button>` : ""}<nav>${["home", "in", "out", "cap", "set"].map((k) => `<button data-a="nav" data-v="${k}" class="${view == k ? "on" : ""}">${ic(IC[k])}${t(k)}</button>`).join("")}</nav>`;
+          `<main>${v}</main>${view != "home" && view != "set" ? `<button class="fab" data-a="add" aria-label="${t("add")}">${ic(IC.add)}</button>` : ""}<nav>${["home", "in", "out", "cap", "set"].map((k) => `<button data-a="nav" data-v="${k}" class="${view == k ? "on" : ""}">${ic(IC[k])}${t(k)}</button>`).join("")}</nav>`;
         const nm = $("#app main");
         if (nm) nm.scrollTop = scrollTop;
         lastView = view;
@@ -885,23 +1031,16 @@ ${k != "asset" ? `<label>${t("method")}</label><div class="seg"><button data-a="
         SH = null;
       }
       let tap = 0;
+      let balTab = "current";
       const A = {
         nav: (b) => {
           view = b.dataset.v;
           F = { ...F, q: "", type: "", method: "", status: "" };
+          disarmExit();
           render();
         },
         add: () => {
-          const k =
-            view == "cap"
-              ? "cap"
-              : view == "in"
-                ? "in"
-                : view == "out"
-                  ? "out"
-                  : F.kind == "in" || F.kind == "out"
-                    ? F.kind
-                    : S.s.homeAdd;
+          const k = view == "cap" ? "cap" : view == "in" ? "in" : "out";
           form(
             {
               k,
@@ -969,27 +1108,14 @@ ${k != "asset" ? `<label>${t("method")}</label><div class="seg"><button data-a="
                   ? "method"
                   : label == t("defPeriod")
                     ? "homePeriod"
-                    : label == t("defHomeAdd")
-                      ? "homeAdd"
-                      : "method";
+                    : "method";
           S.s[key] = b.dataset.v;
           if (key === "homePeriod") per = S.s.homePeriod === "month" ? monthNow() : "all";
           persist();
           render();
         },
-        clr: (b) => {
-          if (!tap) {
-            tap = 1;
-            b.textContent = t("sure");
-            setTimeout(() => {
-              tap = 0;
-              render();
-            }, 3000);
-            return;
-          }
-          tap = 0;
-          S.d = [];
-          persist();
+        btab: (b) => {
+          balTab = b.dataset.v;
           render();
         },
         ex: (b) => doExport(b.dataset.f),
@@ -1271,6 +1397,51 @@ ${k != "asset" ? `<label>${t("method")}</label><div class="seg"><button data-a="
         }
       }
       render();
+
+      // Android back button / browser back: navigate inside the app; double-back at root exits.
+      let exitArmed = false;
+      let exitTimer = 0;
+      let exiting = false;
+      function armExit() {
+        exitArmed = true;
+        toast(t("backAgain"));
+        clearTimeout(exitTimer);
+        exitTimer = setTimeout(() => {
+          exitArmed = false;
+        }, 2000);
+      }
+      function disarmExit() {
+        exitArmed = false;
+        clearTimeout(exitTimer);
+      }
+      // Ensure there is a history entry to consume so back doesn't immediately close the app.
+      history.pushState({ ma2wa: "root" }, "");
+      window.addEventListener("popstate", () => {
+        if (exiting) return;
+        if (SH) {
+          close();
+          history.pushState({ ma2wa: "root" }, "");
+          return;
+        }
+        if (view !== "home") {
+          view = "home";
+          F = { ...F, q: "", type: "", method: "", status: "" };
+          render();
+          history.pushState({ ma2wa: "root" }, "");
+          disarmExit();
+          return;
+        }
+        if (!exitArmed) {
+          armExit();
+          history.pushState({ ma2wa: "root" }, "");
+          return;
+        }
+        // Second back at root: allow the app/browser to close.
+        disarmExit();
+        exiting = true;
+        history.back();
+      });
+
       if ("serviceWorker" in navigator)
         navigator.serviceWorker.register("sw.js").catch(() => {});
     </script>
