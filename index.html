@@ -1026,11 +1026,18 @@ ${k != "asset" ? `<label>${t("method")}</label><div class="seg"><button data-a="
         render();
         toast(t("done"));
       }
+      let rmBtn = null, rmArmed = 0, rmTimer = 0, rmLast = 0;
+      const RM_GAP = 400, RM_RESET = 3000;
+      function resetRmBtn(b) {
+        if (b && b.isConnected) b.textContent = t("del");
+      }
       function close() {
+        clearTimeout(rmTimer);
+        rmBtn = null;
+        rmArmed = 0;
         $("#ov").innerHTML = "";
         SH = null;
       }
-      let tap = 0;
       let balTab = "current";
       const A = {
         nav: (b) => {
@@ -1072,17 +1079,32 @@ ${k != "asset" ? `<label>${t("method")}</label><div class="seg"><button data-a="
           $("#ft").value = b.dataset.v;
         },
         rm: (b) => {
-          if (!tap) {
-            tap = 1;
-            b.textContent = t("sure");
-            setTimeout(() => (tap = 0), 3000);
+          const now = Date.now();
+          if (rmBtn === b && rmArmed) {
+            if (now - rmLast < RM_GAP) {
+              rmLast = now;
+              return;
+            }
+            clearTimeout(rmTimer);
+            rmBtn = null;
+            rmArmed = 0;
+            S.d = S.d.filter((x) => x.id != SH.r.id);
+            persist();
+            close();
+            render();
             return;
           }
-          tap = 0;
-          S.d = S.d.filter((x) => x.id != SH.r.id);
-          persist();
-          close();
-          render();
+          if (rmBtn && rmBtn !== b) resetRmBtn(rmBtn);
+          rmBtn = b;
+          rmArmed = 1;
+          rmLast = now;
+          b.textContent = t("sure");
+          clearTimeout(rmTimer);
+          rmTimer = setTimeout(() => {
+            rmArmed = 0;
+            rmBtn = null;
+            if (b.isConnected) b.textContent = t("del");
+          }, RM_RESET);
         },
         dir: () => {
           F.dir *= -1;
